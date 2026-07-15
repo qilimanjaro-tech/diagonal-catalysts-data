@@ -52,4 +52,4 @@ Figures 1 and 2 are conceptual illustrations and are not generated from numerica
 
 ## License
 
-Apache-2.0. See `LICENSE`.
+MIT. See `LICENSE`.
