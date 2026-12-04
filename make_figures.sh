@@ -10,7 +10,8 @@ mkdir -p output output/_fig3_inputs
 cp $R/paper20_statics_fig_k3.npz $M/ref_profile_k3.npz $M/manifold_relax.csv output/_fig3_inputs/
 python3 $P/paper20_fig_statics.py output/_fig3_inputs output/fig_statics_n20_n1024.pdf
 # Fig. 4: ramp to H_P + lam C by strength and sweep time
-python3 $P/paper20_lam_summary.py $R output/fig_lam_heatmap_3reg_n20.pdf abs > output/fig4_summary.txt
+python3 $P/paper20_fig_lam.py $R output/fig_lam_heatmap_3reg_n20.pdf
+python3 $P/paper20_lam_summary.py $R > output/fig4_summary.txt          # numbers quoted in the text for Fig. 4
 # Fig. 5: probability redistribution
 python3 $P/paper20_fig_results.py $R output/fig_results_3reg_combined_n20.pdf
 # Figs. S1-S8: per-instance scatter plots
