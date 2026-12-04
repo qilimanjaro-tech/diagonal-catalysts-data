@@ -1,8 +1,7 @@
-# Unit-Peak Frobenius Norm Comparison
+# Unit-peak Frobenius norm comparison (Fig. S9)
 
-Norm convention: `sqrt(sum_{i<j} W_ij^2)` after normalizing each operator to peak `max|W_ij|=1`.
-The full symmetric-matrix Frobenius norm is larger by `sqrt(2)` for every operator, so all ratios are unchanged.
-Values below one mean the reinforced-problem control `C=H_P` has the larger ZZ-coupling norm.
+Norm convention: `sqrt(sum_{i<j} W_ij^2)` after normalising each operator to peak `max|W_ij| = 1`.
+Values below one mean the reinforced-problem control `C = H_P` has the larger ZZ-coupling norm.
 
 | graph | order | selected | median ||Hp|| | median ||C|| | median ||C_new|| | median ||C||/||Hp|| | IQR ratio | C below Hp | median ||C_new||/||Hp|| | C_new below Hp |
 |---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|

@@ -1,10 +1,9 @@
-.cache/
 .venv/
 __pycache__/
 *.py[cod]
 
-# Outputs of revision/make_figures.sh and part files of the resumable simulations
-revision/figures/
-revision/_fig3_inputs/
-revision/results_paper20/*parts/
-revision/results_manifold/parts/
+# Outputs of make_figures.sh and part files of the resumable simulations
+figures/
+_fig3_inputs/
+results_paper20/*parts/
+results_manifold/parts/

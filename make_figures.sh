@@ -1,6 +1,7 @@
 #!/bin/sh
 # Regenerates the figures and tables of the revised manuscript from the data in this bundle (no simulation; about a minute).
-# Output: figures/ (compare with figures_reference/), results_paper20/paper20_tables.md, results_paper20/conn_table.csv.
+# Output: figures/ (compare with figures_reference/), results_paper20/paper20_tables.md, results_paper20/conn_table.csv,
+# results_paper20/*_unit_peak_frobenius.*
 set -e
 cd "$(dirname "$0")"
 mkdir -p figures _fig3_inputs
@@ -17,4 +18,6 @@ python3 paper20_fig_scatter.py results_paper20 figures
 python3 paper20_tables.py > figures/tables_summary.txt
 # Table 1 (connectivity dependence)
 python3 conn_table.py > figures/table1_connectivity.txt
+# Fig. S9: catalyst-to-problem Frobenius-norm ratio (unchanged from the original submission)
+python3 plot_frobenius.py results_paper20 figures/fig_unit_peak_frobenius_ratio.pdf
 echo "done: figures in figures/"
