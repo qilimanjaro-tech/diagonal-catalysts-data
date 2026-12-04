@@ -1,5 +1,5 @@
 """Linear ramp to H_P + C^(m) on the paper's 20-spin instances, scored against the optimum of the endpoint, with the statics
-of the same landscapes (exact, frozen instances of instances_paper20).
+of the same landscapes (exact, frozen instances of data/instances_n20).
 
 H(s) = -(1-s) sum X + s D,  s = t/T,  T = 2, 6, 10, second-order splitting with dt = 0.1 (paper20_dyn.evolve_s2).
 Arms per instance:
@@ -12,7 +12,7 @@ penalty = [E_P(z_end) - E_0]/|E_0|, gamma = C(z*)/H_P(z*), S_C/S_J, couplers, an
 ov_d = max[0, 1 - (mean_{d+1} - mean_d)/(sd_d + sd_{d+1})], d = 0..9 (Theorem 1), for H_P about its optimum (m = 0) and for
 H_P + C about the optimum of H_P (ref HP) and about its own optimum (ref end).
 
-    python3 paper20_ramp.py --workers 4 --time-limit 150      # repeat until DONE
+    python3 scripts/simulation/paper20_ramp.py --workers 4 --time-limit 150      # repeat until DONE
 """
 import os, sys, time, json, argparse
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMBA_NUM_THREADS"):
@@ -22,7 +22,7 @@ import numpy as np
 import lib, qalib
 import paper20_dyn as PD
 
-OUT = "results_paper20"; PARTS = os.path.join(OUT, "ramp_parts"); N = 20; n = 19; DT = 0.1
+OUT = "data/results_n20"; PARTS = os.path.join(OUT, "ramp_parts"); N = 20; n = 19; DT = 0.1
 
 
 def mu(N, d):

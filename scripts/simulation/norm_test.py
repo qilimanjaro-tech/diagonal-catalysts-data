@@ -4,7 +4,7 @@ Same ramp as paper20_lam.py (Fig. 4): H(s) = -(1-s) sum X + s D, D = (H_P + lam 
 has the Frobenius norm of the driver for every family, order and strength.  Here lam = 0 (H_P) and lam = 1 only, m = 2..5,
 T = 2, 6, 10, on the 4-regular, 5-regular and complete-graph instances; the 3-regular values are read from paper20_lam_runs.csv.
 
-    python3 norm_test.py --workers 4 --time-limit 165      # repeat until DONE (parts in results_paper20/norm_parts), then --summary
+    python3 scripts/simulation/norm_test.py --workers 4 --time-limit 165      # repeat until DONE (parts in data/results_n20/norm_parts), then --summary
 """
 import os, sys, time, json, argparse
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMBA_NUM_THREADS"):

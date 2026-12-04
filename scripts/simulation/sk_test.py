@@ -7,7 +7,7 @@ Statics on the paper's 20-spin instances of all four families (k3, k4, k5, sk), 
 Dynamics on the complete graph only (the regular families are in paper20_ramp_runs.csv): linear ramp, second-order, dt = 0.1, T = 2, 6, 10,
 arms as in paper20_ramp.py: bare (H_P), cat (H_P + C^(m), strength 1), matched (H_P rescaled to the Frobenius norm of H_P + C^(m)).
 
-    python3 sk_test.py --workers 4 --time-limit 165      # repeat until DONE (parts in results_paper20/sk_parts), then --summary
+    python3 scripts/simulation/sk_test.py --workers 4 --time-limit 165      # repeat until DONE (parts in data/results_n20/sk_parts), then --summary
 """
 import os, sys, time, json, argparse
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMBA_NUM_THREADS"):

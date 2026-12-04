@@ -4,7 +4,7 @@ found (n = 1024). Right: Hamming distance, per spin, from that state to the grou
 and to the local minimum reached from it by single-spin descent (dashed; the only one available at n = 1024), against lam.
 Inputs: paper20_statics_fig_k3.npz (paper20_statics_fig.py), ref_profile_k3.npz and manifold_relax.csv (manifold_relax.py).
 
-    python3 paper20_fig_statics.py [dir with the three inputs] [output pdf]
+    python3 scripts/plotting/paper20_fig_statics.py [dir with the three inputs] [output pdf]
 """
 import os, sys
 import numpy as np, pandas as pd

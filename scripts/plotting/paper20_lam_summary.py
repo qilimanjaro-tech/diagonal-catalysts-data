@@ -1,13 +1,13 @@
 """Summary and figure of paper20_lam.py: ramp to H_P + lam*C^(m) at fixed norm, 3-regular, by strength, sweep time and order.
 
-    python3 paper20_lam_summary.py [results dir] [figure pdf] [abs]     # paper20_lam_runs.csv, paper20_lam_statics.csv, paper20_lam_means.csv, fig_lam_heatmap.pdf
+    python3 scripts/plotting/paper20_lam_summary.py [results dir] [figure pdf] [abs]     # paper20_lam_runs.csv, paper20_lam_statics.csv, paper20_lam_means.csv, fig_lam_heatmap.pdf
 """
 import os, sys, glob, json
 import numpy as np, pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-RES = sys.argv[1] if len(sys.argv) > 1 else "results_paper20"; OUTF = sys.argv[2] if len(sys.argv) > 2 else os.path.join(RES, "fig_lam_heatmap.pdf"); FAM = "k3"
+RES = sys.argv[1] if len(sys.argv) > 1 else "data/results_n20"; OUTF = sys.argv[2] if len(sys.argv) > 2 else os.path.join(RES, "fig_lam_heatmap.pdf"); FAM = "k3"
 ABS = len(sys.argv) > 3 and sys.argv[3] == "abs"          # colours: absolute probability (a, b share a scale) instead of relative to the row maximum
 pd.set_option("display.width", 250); pd.set_option("display.max_rows", 400)
 if os.path.isdir(os.path.join(RES, "lam_parts")):

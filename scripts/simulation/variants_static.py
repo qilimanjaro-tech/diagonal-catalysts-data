@@ -9,9 +9,9 @@ blocks (energies at the reference, Gram matrix, overlaps with J, first and secon
 combines them into any length profile. At 1024 spins and idx <= 6 it also re-visits the local minima of minima_sample.py (same
 seeds) and stores the block energies there, for the survival measure.
 
-Inputs: instances/*.npz, results_sdp/parts/*.json (state_ref).  Output: results_variants/parts/<name>.json
+Inputs: data/instances_n1024/*.npz, data/results_sdp/parts/*.json (state_ref).  Output: data/results_variants/parts/<name>.json
 
-    python3 variants_static.py --workers 4 --time-limit 150      # repeat until "0 left"
+    python3 scripts/simulation/variants_static.py --workers 4 --time-limit 150      # repeat until "0 left"
 """
 import os
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMBA_NUM_THREADS"):
@@ -22,7 +22,7 @@ import numpy as np
 from numba import njit
 import lib
 
-OUT = "results_variants"
+OUT = "data/results_variants"
 THETAS = (0.0, 0.5, 1.0)
 ALPHAS = (0.0, 0.5, 1.0)
 LS = (2, 3, 4, 5)
@@ -92,9 +92,9 @@ def one(name):
         return name, -1.0
     t0 = time.time()
     fam, NN, idx = name.split("_"); N = int(NN[1:]); idx = int(idx)
-    with open(os.path.join("results_sdp", "parts", name + ".json")) as fh:
+    with open(os.path.join("data/results_sdp", "parts", name + ".json")) as fh:
         ref = json.load(fh)["instance"]
-    rec = lib.load_instance(os.path.join("instances", name + ".npz")); J = rec["J"]
+    rec = lib.load_instance(os.path.join("data/instances_n1024", name + ".npz")); J = rec["J"]
     z = unpack(ref["state_ref"], N)
     f = -z * (J @ z); EP = float(-0.5 * f.sum())
     if abs(EP - ref["E_sa"]) > 1e-8 * abs(EP):
@@ -155,7 +155,7 @@ if __name__ == "__main__":
     p.add_argument("--only", default=None, help="substring filter on instance names")
     a = p.parse_args()
     os.makedirs(os.path.join(OUT, "parts"), exist_ok=True)
-    names = sorted(os.path.basename(x)[:-5] for x in glob.glob(os.path.join("results_sdp", "parts", "*.json")))
+    names = sorted(os.path.basename(x)[:-5] for x in glob.glob(os.path.join("data/results_sdp", "parts", "*.json")))
     names = [x for x in names if not os.path.exists(os.path.join(OUT, "parts", x + ".json")) and (a.only is None or a.only in x)]
     names.sort(key=lambda x: int(x.split("_")[1][1:]))               # small sizes first
     if a.time_limit:

@@ -1,11 +1,11 @@
 """Summary of paper20_ramp.py and of the pulse runs by order: statics of H_P + C^(m) on the paper's 20-spin instances,
 ramp to H_P + C^(m) scored on its own optimum, and the pulse gain by order (paper20_dyn.py, scheme s2_0.1).
 
-    python3 paper20_ramp_summary.py
+    python3 scripts/simulation/paper20_ramp_summary.py
 """
 import os, glob, json
 import numpy as np, pandas as pd
-OUT = "results_paper20"; ORDER = {"k3": 4, "k4": 3, "k5": 2}
+OUT = "data/results_n20"; ORDER = {"k3": 4, "k4": 3, "k5": 2}
 pd.set_option("display.width", 250); pd.set_option("display.max_rows", 400)
 dyn = []; sta = []
 for f in sorted(glob.glob(os.path.join(OUT, "ramp_parts", "*.json"))):

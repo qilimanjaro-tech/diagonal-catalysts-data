@@ -1,5 +1,5 @@
 """Statics of H_P + C^(m), m = 2..5, at strength 1 (unit-peak catalyst) on the large frozen instances (n = 64, 256, 1024,
-3-, 4-, 5-regular), from the block statistics stored by variants_static.py (results_variants/parts). Exact shell means and
+3-, 4-, 5-regular), from the block statistics stored by variants_static.py (data/results_variants/parts). Exact shell means and
 widths (Theorem 1) about the reference state of each instance (best state found by simulated annealing).
 
 Per instance and order: gamma (C(z*) = gamma H_P(z*)), align = gamma sqrt(S_J/S_C), S_C/S_J, couplers per spin, and the mean
@@ -7,11 +7,11 @@ adjacent-shell overlap ov_d = max[0, 1 - r_d] over the bands inner (d < 0.2 n), 
 for H_P and for H_P + C; gain_inner, gain_outer = mean of r_d(H_P + C)/r_d(H_P) over the same bands (d >= 1), gain_far =
 (1 + gamma)/sqrt(1 + S_C/S_J), its value for d near n/2; cross = smallest d/n from which the separation improves at every shell.
 
-    python3 static_by_order.py        # results_paper20/static_by_order_instances.csv, static_by_order.csv
+    python3 scripts/simulation/static_by_order.py        # data/results_n20/static_by_order_instances.csv, static_by_order.csv
 """
 import glob, json, os
 import numpy as np, pandas as pd
-SRC = "results_variants"; OUT = "results_paper20"
+SRC = "data/results_variants"; OUT = "data/results_n20"
 pd.set_option("display.width", 250)
 
 

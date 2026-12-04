@@ -1,4 +1,4 @@
-"""Strength scan of the ramp to H_P + lam*C^(m) on the paper's 20-spin instances (instances_paper20), exact state vector.
+"""Strength scan of the ramp to H_P + lam*C^(m) on the paper's 20-spin instances (data/instances_n20), exact state vector.
 
 H(s) = -(1-s) sum X + s D,  D = (H_P + lam C^(m)) * sqrt(N / (S_J + lam^2 S_C)),  so ||D||_F = ||sum X||_F for every graph,
 order and strength (the normalisation of strength_time_note; lam = 0 is the ramp to H_P at that norm, lam = inf the ramp to
@@ -7,8 +7,8 @@ Per instance, order, strength and T: pgs_end, p95_end (optimum of H_P + lam C, e
 under H_P).  Per instance, order and strength: displaced, dist, penalty, and the shell overlaps ov_0..ov_9 about the
 optimum of H_P + lam C (ref end) and about that of H_P (ref HP).
 
-    python3 paper20_lam.py --workers 4 --time-limit 150      # repeat until DONE; parts in results_paper20/lam_parts
-    python3 paper20_lam.py --validate                        # kernel against paper20_dyn.evolve_s2
+    python3 scripts/simulation/paper20_lam.py --workers 4 --time-limit 150      # repeat until DONE; parts in data/results_n20/lam_parts
+    python3 scripts/simulation/paper20_lam.py --validate                        # kernel against paper20_dyn.evolve_s2
 """
 import os, sys, time, json, argparse
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMBA_NUM_THREADS"):

@@ -1,14 +1,14 @@
 """Funnel toward the low-energy manifold at n = 1024: shell separation of H_P + C^(m) relative to H_P about many low-energy
-states of H_P instead of the single best one. Frozen instances (instances/*.npz, J and unit-peak C2..C5); the seeds below only
+states of H_P instead of the single best one. Frozen instances (data/instances_n1024/*.npz, J and unit-peak C2..C5); the seeds below only
 choose which local minima are visited, and the visited states are saved.
 
-Centers per instance: the saved reference state (results_sdp) and local minima of H_P reached by simulated annealing with
+Centers per instance: the saved reference state (data/results_sdp) and local minima of H_P reached by simulated annealing with
 0, 16, 100, 300, 1000, 3000 sweeps (8 seeds each; 0 = descent from a random state), so that their energies span E/E_best from
 about 0.82 to 0.99.  About each center y and for each order m (Theorem 1, exact, strength 1):
     ratio = E_P(y)/E_best, gamma = C(y)/E_P(y), gain_inner / gain_outer = mean of r_d(H_P + C)/r_d(H_P) over 1 <= d < 0.2 n and
     0.35 n < d < n/2, gain_far = (1 + gamma)/sqrt(1 + S_C/S_J), cross = smallest d/n from which every shell is better separated.
 
-    python3 manifold_static.py --workers 4 --time-limit 150        # repeat until DONE; results_manifold/parts, results_manifold/states
+    python3 scripts/simulation/manifold_static.py --workers 4 --time-limit 150        # repeat until DONE; data/results_n1024/parts, data/results_n1024/states
 """
 import os, time, json, argparse
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMBA_NUM_THREADS"):
@@ -18,7 +18,7 @@ import numpy as np
 import lib
 import variants_static as V
 
-OUT = "results_manifold"; SWEEPS = (0, 16, 100, 300, 1000, 3000); NSEED = 8; ORDERS = (2, 3, 4, 5)
+OUT = "data/results_n1024"; SWEEPS = (0, 16, 100, 300, 1000, 3000); NSEED = 8; ORDERS = (2, 3, 4, 5)
 
 
 def shells(n):
@@ -39,9 +39,9 @@ def one(name):
     if os.path.exists(dest):
         return 0
     fam, NN, idx = name.split("_"); N = int(NN[1:]); idx = int(idx)
-    with open(os.path.join("results_sdp", "parts", name + ".json")) as fh:
+    with open(os.path.join("data/results_sdp", "parts", name + ".json")) as fh:
         ref = json.load(fh)["instance"]
-    rec = lib.load_instance(os.path.join("instances", name + ".npz")); J = rec["J"]; c = lib.csr(J); F = lib.tscale(c, N); iu = np.triu_indices(N, 1)
+    rec = lib.load_instance(os.path.join("data/instances_n1024", name + ".npz")); J = rec["J"]; c = lib.csr(J); F = lib.tscale(c, N); iu = np.triu_indices(N, 1)
     SJ = float((J[iu] ** 2).sum()); SC = {m: float((rec[f"C{m}"][iu] ** 2).sum()) for m in ORDERS}; SJC = {m: float((rec[f"C{m}"][iu] * J[iu]).sum()) for m in ORDERS}
     zref = V.unpack(ref["state_ref"], N).astype(float); cen = [("ref", -1, -1, zref)]
     for sw in SWEEPS:

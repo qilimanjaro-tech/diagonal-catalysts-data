@@ -1,9 +1,9 @@
-"""Checks on the paper's own 20-spin instances (instances_paper20, extracted from the public data repository
+"""Checks on the paper's own 20-spin instances (data/instances_n20, extracted from the public data repository
 qilimanjaro-tech/diagonal-catalysts-data, commit b16fd108): (1) the shipped generator qalib.open_path reproduces the catalysts of
 the paper (path count, peak of the projected raw catalyst, number of couplers, sum of C_ij^2, stored per instance and order);
 (2) the second-order anneal of qalib against the paper's 10,000-shot values (they differ: the published circuit is the scheme "paper" of paper20_dyn.py).
 
-    python3 paper20_check.py
+    python3 scripts/simulation/paper20_check.py
 """
 import os
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMBA_NUM_THREADS"):
@@ -12,7 +12,7 @@ from multiprocessing import Pool
 import numpy as np, pandas as pd
 import lib, qalib, point1lib
 
-DIR = "instances_paper20"
+DIR = "data/instances_n20"
 
 
 def fingerprint(args):

@@ -3,7 +3,7 @@ single-spin descent under H_P + lam*C^(m) (lam = 0.05 ... 1 in steps of 0.05), a
 The ground states are not known at this size, so this is the distance to the nearest minimum of H_P + C^(m) along the descent,
 not the distance between ground states. Frozen instances and saved states only; the descent is deterministic.
 
-    python3 manifold_relax.py        # results_manifold/manifold_relax.csv, ref_profile_k{3,4,5}.npz (separation ratio by shell about the reference)
+    python3 scripts/simulation/manifold_relax.py        # data/results_n1024/manifold_relax.csv, ref_profile_k{3,4,5}.npz (separation ratio by shell about the reference)
 """
 import os
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMBA_NUM_THREADS"):
@@ -14,11 +14,11 @@ import manifold_static as MS
 import lib
 import manifold_refs as MR
 
-OUT = "results_manifold"; N = 1024; ORDERS = (2, 3, 4, 5); LAMS = tuple(np.round(np.arange(0.05, 1.0001, 0.05), 2)); NINST = 100
+OUT = "data/results_n1024"; N = 1024; ORDERS = (2, 3, 4, 5); LAMS = tuple(np.round(np.arange(0.05, 1.0001, 0.05), 2)); NINST = 100
 
 
 def one(name):
-    rec = lib.load_instance(os.path.join("instances", name + ".npz")); J = rec["J"]
+    rec = lib.load_instance(os.path.join("data/instances_n1024", name + ".npz")); J = rec["J"]
     y = MR.load_ref(name)
     EP = float(0.5 * y @ (J @ y)); rows = []; iu = np.triu_indices(N, 1); SJ = float((J[iu] ** 2).sum()); sh = MS.shells(N); fJ = J @ y; r0 = MS.separation(N, EP, SJ, float(fJ @ fJ), sh)[1:]; G = []
     for m in ORDERS:
@@ -32,7 +32,7 @@ def one(name):
 
 if __name__ == "__main__":
     J0 = np.zeros((8, 8)); J0[0, 1] = J0[1, 0] = 1.0; lib.quench(lib.csr(J0), np.ones(8))
-    names = [f"k{k}_N{N}_{i:03d}" for k in (3, 4, 5) for i in range(1, NINST + 1) if os.path.exists(os.path.join("results_sdp", "parts", f"k{k}_N{N}_{i:03d}.json")) or os.path.exists(os.path.join(MR.OUT, f"k{k}_N{N}_{i:03d}.npz"))]
+    names = [f"k{k}_N{N}_{i:03d}" for k in (3, 4, 5) for i in range(1, NINST + 1) if os.path.exists(os.path.join("data/results_sdp", "parts", f"k{k}_N{N}_{i:03d}.json")) or os.path.exists(os.path.join(MR.OUT, f"k{k}_N{N}_{i:03d}.npz"))]
     with Pool(4) as pool:
         res = list(pool.imap_unordered(one, names))
     R = pd.DataFrame([r for rows, _, _ in res for r in rows]); prof = {nm: g for _, nm, g in res}

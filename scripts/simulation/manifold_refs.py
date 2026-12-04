@@ -1,8 +1,8 @@
-"""Reference (best) states for the frozen n = 1024 instances that have none in results_sdp: same procedure and seeds as run.py /
-run_sdp.py (best of 32 anneals of 60,000 sweeps, seed 1_000_003*idx + N). The states are saved in results_manifold/refs.
+"""Reference (best) states for the frozen n = 1024 instances that have none in data/results_sdp: same procedure and seeds as run.py /
+run_sdp.py (best of 32 anneals of 60,000 sweeps, seed 1_000_003*idx + N). The states are saved in data/results_n1024/refs.
 
-    python3 manifold_refs.py --fams k3 --first 51 --last 100 --workers 4 --time-limit 150      # repeat until DONE
-    python3 manifold_refs.py --check k3_N1024_001                                              # reproduces the saved reference
+    python3 scripts/simulation/manifold_refs.py --fams k3 --first 51 --last 100 --workers 4 --time-limit 150      # repeat until DONE
+    python3 scripts/simulation/manifold_refs.py --check k3_N1024_001                                              # reproduces the saved reference
 """
 import os, sys, time, json, argparse
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMBA_NUM_THREADS"):
@@ -12,26 +12,26 @@ import numpy as np
 import lib
 import variants_static as V
 
-OUT = os.path.join("results_manifold", "refs"); N = 1024; SWEEPS = 60000; RESTARTS = 32
+OUT = os.path.join("data/results_n1024", "refs"); N = 1024; SWEEPS = 60000; RESTARTS = 32
 
 
 def solve(name):
-    rec = lib.load_instance(os.path.join("instances", name + ".npz")); J = rec["J"]; idx = int(name.split("_")[2])
+    rec = lib.load_instance(os.path.join("data/instances_n1024", name + ".npz")); J = rec["J"]; idx = int(name.split("_")[2])
     g, Eg, _ = lib.solve(lib.csr(J), N, SWEEPS, RESTARTS, 1_000_003 * idx + N)
     return g, float(Eg)
 
 
 def one(name):
     dest = os.path.join(OUT, name + ".npz")
-    if os.path.exists(dest) or os.path.exists(os.path.join("results_sdp", "parts", name + ".json")):
+    if os.path.exists(dest) or os.path.exists(os.path.join("data/results_sdp", "parts", name + ".json")):
         return 0
     g, Eg = solve(name); np.savez_compressed(dest + ".tmp.npz", state=np.packbits(g > 0), E=Eg, N=N); os.replace(dest + ".tmp.npz", dest)
     return 1
 
 
 def load_ref(name):
-    """Reference state of an instance: results_sdp if present, else results_manifold/refs."""
-    p = os.path.join("results_sdp", "parts", name + ".json")
+    """Reference state of an instance: data/results_sdp if present, else data/results_n1024/refs."""
+    p = os.path.join("data/results_sdp", "parts", name + ".json")
     if os.path.exists(p):
         with open(p) as fh:
             return V.unpack(json.load(fh)["instance"]["state_ref"], N).astype(float)
@@ -46,7 +46,7 @@ if __name__ == "__main__":
     if a.check:
         g, Eg = solve(a.check); r = load_ref(a.check); print(a.check, "energy", Eg, "identical to the saved reference:", bool((g == r).all() or (g == -r).all()), f"({time.time() - t0:.0f} s)"); sys.exit()
     jobs = [f"{f}_N{N}_{i:03d}" for i in range(a.first, a.last + 1) for f in a.fams.split(",")]
-    todo = [j for j in jobs if not (os.path.exists(os.path.join(OUT, j + ".npz")) or os.path.exists(os.path.join("results_sdp", "parts", j + ".json")))]; done = 0
+    todo = [j for j in jobs if not (os.path.exists(os.path.join(OUT, j + ".npz")) or os.path.exists(os.path.join("data/results_sdp", "parts", j + ".json")))]; done = 0
     with Pool(a.workers) as pool:
         it = pool.imap_unordered(one, todo)
         for _ in range(len(todo)):

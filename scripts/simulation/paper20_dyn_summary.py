@@ -1,11 +1,11 @@
 """Summary of paper20_dyn.py: (1) the 'paper' scheme against the paper's 10,000-shot values (same histogram rule),
 (2) time-step convergence of the second-order scheme, (3) the headline numbers under each scheme.
 
-    python3 paper20_dyn_summary.py
+    python3 scripts/simulation/paper20_dyn_summary.py
 """
 import os, glob
 import numpy as np, pandas as pd
-DIR = "instances_paper20"; OUT = "results_paper20"
+DIR = "data/instances_n20"; OUT = "data/results_n20"
 ORDER = {"k3": 4, "k4": 3, "k5": 2}
 pd.set_option("display.width", 250)
 

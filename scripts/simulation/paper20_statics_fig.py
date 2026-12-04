@@ -1,12 +1,12 @@
 """Statics of the 20-spin instances for the combined statics figure: shell separation and ground-state distance.
 
-Per 3-regular instance of instances_paper20 (exact, by enumeration):
+Per 3-regular instance of data/instances_n20 (exact, by enumeration):
     xi[5, 10]      shell separation xi_d, d = 0..9, about the ground state of H_P, for H_P and for H_P + C^(m), m = 2..5
     dist[4, 20]    Hamming distance (up to the global flip) between the ground states of H_P and of H_P + lam*C^(m), lam = 0.05 ... 1
     relax[4, 20]   the same distance to the local minimum of H_P + lam*C^(m) reached from the ground state of H_P by single-spin
                    descent (the quantity available at n = 1024, manifold_relax.py)
 
-    python3 paper20_statics_fig.py        # results_paper20/paper20_statics_fig_k3.npz
+    python3 scripts/simulation/paper20_statics_fig.py        # data/results_n20/paper20_statics_fig_k3.npz
 """
 import os
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMBA_NUM_THREADS"):

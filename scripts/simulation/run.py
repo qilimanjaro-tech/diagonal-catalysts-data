@@ -40,7 +40,7 @@ def main():
     p.add_argument("--limit",type=int,default=0,help="only instances with index <= limit (0 = all)")
     p.add_argument("--sizes",type=int,nargs="+",default=None)
     p.add_argument("--time-limit",type=float,default=0,help="seconds after which no new instance is started (0 = none)")
-    p.add_argument("--root",default="instances"); p.add_argument("--out",default="results")
+    p.add_argument("--root",default="data/instances_n1024"); p.add_argument("--out",default="data/results_run")
     a=p.parse_args()
     os.makedirs(os.path.join(a.out,"parts"),exist_ok=True)
     names=sorted(n for n in os.listdir(a.root) if n.endswith(".npz"))

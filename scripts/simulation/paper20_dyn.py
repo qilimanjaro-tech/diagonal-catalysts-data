@@ -1,4 +1,4 @@
-"""Exact state-vector rerun of the paper's 20-spin dynamics (instances_paper20, frozen from the public data repository).
+"""Exact state-vector rerun of the paper's 20-spin dynamics (data/instances_n20, frozen from the public data repository).
 
 Pulse  H(s) = -(1-s) sum X + s H_P + s(1-s) C,  s = t/T,  for the arms
     vanilla (C = 0), m2..m5 (the paper's open-path catalyst of that order), problem (C = H_P).
@@ -11,8 +11,8 @@ Per (instance, T, arm, scheme): P(rho >= 0.90 / 0.95 / 0.98) with rho = E/E_0 (e
 with the paper's rule on its 400-bin histogram, bin centre >= threshold: b90, b95, b98), ground-state probability,
 <E>/E_0, mass in the 11 rho bands of Fig. 3 and in Hamming shells 0..10 around the optimum.
 
-    python3 paper20_dyn.py --fams k3,k4,k5 --first 0 --last 200 --schemes paper,s2_0.05 --arms all --workers 4 --time-limit 150
-Resumable: one part per (family, instance, scheme) in results_paper20/parts; rerun the same command until it prints DONE.
+    python3 scripts/simulation/paper20_dyn.py --fams k3,k4,k5 --first 0 --last 200 --schemes paper,s2_0.05 --arms all --workers 4 --time-limit 150
+Resumable: one part per (family, instance, scheme) in data/results_n20/parts; rerun the same command until it prints DONE.
 """
 import os, sys, time, argparse
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMBA_NUM_THREADS"):
@@ -21,7 +21,7 @@ from multiprocessing import Pool
 import numpy as np, pandas as pd
 import lib, qalib, point1lib
 
-DIR = "instances_paper20"; OUT = "results_paper20"; PARTS = os.path.join(OUT, "parts")
+DIR = "data/instances_n20"; OUT = "data/results_n20"; PARTS = os.path.join(OUT, "parts")
 TIMES = (2.0, 6.0, 10.0); N = 20; n = 19
 PAPER_ORDER = {"k3": 4, "k4": 3, "k5": 2}
 BANDS = np.array([-np.inf, 0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0001])

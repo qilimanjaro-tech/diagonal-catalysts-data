@@ -1,13 +1,13 @@
 """Fig. 3 of the manuscript (probability redistribution, 3-regular, n = 20) from the exact runs (paper20_hist.py).
 
-    python3 paper20_fig_results.py [results dir] [output pdf]
+    python3 scripts/plotting/paper20_fig_results.py [results dir] [output pdf]
 """
 import os, sys
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-RES = sys.argv[1] if len(sys.argv) > 1 else "results_paper20"; OUTF = sys.argv[2] if len(sys.argv) > 2 else os.path.join(RES, "fig_results_3reg_combined_n20.pdf")
+RES = sys.argv[1] if len(sys.argv) > 1 else "data/results_n20"; OUTF = sys.argv[2] if len(sys.argv) > 2 else os.path.join(RES, "fig_results_3reg_combined_n20.pdf")
 plt.rcParams.update({"font.family": "cmr10", "mathtext.fontset": "cm", "axes.formatter.use_mathtext": True, "axes.unicode_minus": False, "font.size": 8, "axes.linewidth": 0.6,
                      "xtick.direction": "in", "ytick.direction": "in", "xtick.top": True, "ytick.right": True})
 COL = {"m2": "#0072B2", "m3": "#009E73", "m4": "#E69F00", "m5": "#D55E00", "problem": "black"}

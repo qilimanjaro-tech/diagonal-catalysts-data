@@ -1,6 +1,6 @@
 """Per-instance scatter figures of the Supplemental Material from the exact runs (paper20_dyn.py, scheme s2_0.1).
 
-    python3 paper20_fig_scatter.py [results dir] [output dir]
+    python3 scripts/plotting/paper20_fig_scatter.py [results dir] [output dir]
 """
 import os, sys
 import numpy as np, pandas as pd
@@ -8,7 +8,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import NullFormatter
-RES = sys.argv[1] if len(sys.argv) > 1 else "results_paper20"; OUT = sys.argv[2] if len(sys.argv) > 2 else RES
+RES = sys.argv[1] if len(sys.argv) > 1 else "data/results_n20"; OUT = sys.argv[2] if len(sys.argv) > 2 else RES
 R = pd.read_csv(os.path.join(RES, "paper20_runs.csv")); R = R[R.scheme == "s2_0.1"].copy(); R["d2"] = R.ham0 + R.ham1 + R.ham2
 TIMES = (2.0, 6.0, 10.0); ORDER = {"k3": 4, "k4": 3, "k5": 2}; ROW = {"k3": "3-regular n=20", "k4": "4-regular n=20", "k5": "5-regular n=20"}
 

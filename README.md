@@ -15,46 +15,54 @@ python -m pip install -r requirements.txt
 sh make_figures.sh
 ```
 
-The script runs no simulation and takes about a minute. It writes the figures to `figures/`, where you can compare them
-with the manuscript versions in `figures_reference/`. It also writes text summaries of Fig. 4, Table 1 and the
-supplementary tables. The script calls `python3`. On Windows, run it from Git Bash with a `python3` on the `PATH`.
+The script runs no simulation and takes about a minute. It writes the figures and text summaries to `output/`, where you
+can compare them with the manuscript versions in `figures/`. The script calls `python3`. On Windows, run it from Git Bash
+with a `python3` on the `PATH`.
 
 The plots need only numpy, pandas and matplotlib. numba and scipy are needed only to rerun the simulations.
 
 ## Layout
 
-| Path | Content |
-|---|---|
-| `make_figures.sh` | Runs the plotting and table scripts on the bundled data |
-| `*.py` (top level) | Plotting scripts and the simulation scripts that produced the data (table below) |
-| `lib.py`, `proc.py`, `gen_src/` | Shared code: simulated annealing and shell formulas (`lib.py`); the instance generator and catalyst construction (`gen_src/qalib.py`, `gen_src/point1lib.py`) |
-| `instances_paper20/` | The paper's 20-spin instances, 200 per family (3-, 4-, 5-regular, complete), with the published per-instance results and `SHA256SUMS` |
-| `results_paper20/` | Results on the 20-spin instances (one row per instance, protocol and sweep time) |
-| `results_manifold/` | Results at n = 1024: shell profiles, displacement by local descent, and the reference states they start from |
-| `figures_reference/` | The figure files used in the manuscript |
-| `figures/` | Not tracked; filled by `make_figures.sh` |
+```text
+make_figures.sh              Regenerates all figures and tables from data/ (no simulation)
+requirements.txt             Python dependencies
+figures/                     The figure files used in the manuscript
+data/
+  instances_n20/             The 20-spin instances (200 per family) and the published per-instance results, with SHA256SUMS
+  results_n20/               Exact state-vector results on the 20-spin instances, and the paper's tables
+  results_n1024/             n = 1024 results: shell profiles, displacement by local descent, reference states
+scripts/
+  plotting/                  One script per figure or table; reads data/, writes figures and tables
+  simulation/                Scripts that produced data/; lib.py and gen_src/ hold the shared code
+                             (simulated annealing, shell formulas, instance generator, catalyst construction)
+output/                      Not tracked; written by make_figures.sh
+```
+
+Run every script from the repository root, for example `python3 scripts/simulation/paper20_dyn.py`: the paths inside
+the scripts are relative to the root.
 
 ## Figure by figure
 
-| In the manuscript | Output | Plotting script | Data read | Script that produced the data |
+All plotting scripts are in `scripts/plotting/` and all data files in `data/`.
+
+| In the manuscript | Output | Plotting script | Data read | Produced by (`scripts/simulation/`) |
 |---|---|---|---|---|
-| Fig. 3: reshaped funnel and displaced ground state (n = 20 and n = 1024) | `fig_statics_n20_n1024.pdf` | `paper20_fig_statics.py` | `results_paper20/paper20_statics_fig_k3.npz`, `results_manifold/ref_profile_k3.npz`, `results_manifold/manifold_relax.csv` | `paper20_statics_fig.py` (n = 20); `manifold_relax.py`, starting from the states of `run.py` and `manifold_refs.py` (n = 1024) |
-| Fig. 4: ramp to H_P + λC by strength and sweep time | `fig_lam_heatmap_3reg_n20.pdf` | `paper20_lam_summary.py` (third argument `abs`) | `results_paper20/paper20_lam_runs.csv`, `paper20_lam_statics.csv` | `paper20_lam.py` |
-| Fig. 5: probability redistribution | `fig_results_3reg_combined_n20.pdf` | `paper20_fig_results.py` | `results_paper20/paper20_hist_k3.npz` | `paper20_hist.py` |
-| Table 1: connectivity dependence | `results_paper20/conn_table.csv` | `conn_table.py` | `sk_test_statics.csv`, `paper20_runs.csv`, `paper20_lam_runs.csv`, `norm_test_runs.csv`, `paper20_ramp_runs.csv`, `sk_test_runs.csv`, `static_by_order.csv` (all in `results_paper20/`), `results_manifold/manifold_relax.csv` | `sk_test.py`, `norm_test.py`, `paper20_ramp.py`, `paper20_lam.py`, `paper20_dyn.py`, `static_by_order.py`, `manifold_relax.py` |
-| Figs. S1–S8: per-instance scatter plots (regular graphs and SK) | `fig_fixed_order_scatter_*.pdf`, `fig_hamming_delta_le2_*.pdf`, `fig_sk_*.pdf` | `paper20_fig_scatter.py` | `results_paper20/paper20_runs.csv` | `paper20_dyn.py` (scheme `s2_0.1`), collected by `paper20_dyn_summary.py` |
-| Fig. S9: catalyst-to-problem Frobenius-norm ratio | `fig_unit_peak_frobenius_ratio.pdf` | `plot_frobenius.py` | `instances_paper20/paper20_k{3,4,5}.npz` (couplings and stored catalyst norms) | — |
-| Tables S1–S2 and the pulse numbers in the text | `results_paper20/paper20_tables.{csv,md}` | `paper20_tables.py` | `results_paper20/paper20_runs.csv`, published per-instance tables in `instances_paper20/` | `paper20_dyn.py` |
+| Fig. 3: reshaped funnel and displaced ground state (n = 20 and n = 1024) | `fig_statics_n20_n1024.pdf` | `paper20_fig_statics.py` | `results_n20/paper20_statics_fig_k3.npz`, `results_n1024/ref_profile_k3.npz`, `results_n1024/manifold_relax.csv` | `paper20_statics_fig.py` (n = 20); `manifold_relax.py`, from the states of `run.py` and `manifold_refs.py` (n = 1024) |
+| Fig. 4: ramp to H_P + λC by strength and sweep time | `fig_lam_heatmap_3reg_n20.pdf` | `paper20_lam_summary.py` | `results_n20/paper20_lam_runs.csv`, `paper20_lam_statics.csv` | `paper20_lam.py` |
+| Fig. 5: probability redistribution | `fig_results_3reg_combined_n20.pdf` | `paper20_fig_results.py` | `results_n20/paper20_hist_k3.npz` | `paper20_hist.py` |
+| Table 1: connectivity dependence | `results_n20/conn_table.csv` | `conn_table.py` | `results_n20/`: `sk_test_statics.csv`, `paper20_runs.csv`, `paper20_lam_runs.csv`, `norm_test_runs.csv`, `paper20_ramp_runs.csv`, `sk_test_runs.csv`, `static_by_order.csv`; `results_n1024/manifold_relax.csv` | `sk_test.py`, `norm_test.py`, `paper20_ramp.py`, `paper20_lam.py`, `paper20_dyn.py`, `static_by_order.py`, `manifold_relax.py` |
+| Figs. S1–S8: per-instance scatter plots (regular graphs and SK) | `fig_fixed_order_scatter_*.pdf`, `fig_hamming_delta_le2_*.pdf`, `fig_sk_*.pdf` | `paper20_fig_scatter.py` | `results_n20/paper20_runs.csv` | `paper20_dyn.py` (scheme `s2_0.1`), collected by `paper20_dyn_summary.py` |
+| Fig. S9: catalyst-to-problem Frobenius-norm ratio | `fig_unit_peak_frobenius_ratio.pdf` | `plot_frobenius.py` | `instances_n20/paper20_k{3,4,5}.npz` (couplings and stored catalyst norms) | — |
+| Tables S1–S2 and the pulse numbers in the text | `results_n20/paper20_tables.{csv,md}` | `paper20_tables.py` | `results_n20/paper20_runs.csv`, published per-instance tables in `instances_n20/` | `paper20_dyn.py` |
 
 Figs. 1 and 2 are conceptual illustrations and are not generated from numerical data.
 
 ## Instances
 
 All the n = 20 results use the same instances: 200 per family, couplings drawn uniformly from [−1, 1]. They come from the
-array jobs of the original submission and are stored in `instances_paper20/`. The raw runs are available in the history of
-this repository (commit `b16fd108`).
+array jobs of the original submission. The raw runs of those jobs are in the history of this repository (commit `b16fd108`).
 
-| Array ID | Dataset | File |
+| Array ID | Dataset | File in `data/instances_n20/` |
 |---|---|---|
 | `42019025` | signed 3-regular, `n = 20` | `paper20_k3.npz` |
 | `42015981` | signed 4-regular, `n = 20` | `paper20_k4.npz` |
@@ -62,10 +70,10 @@ this repository (commit `b16fd108`).
 | `43182333` | signed-continuous SK, `n = 20` | `paper20_sk.npz` |
 
 Each file holds the couplings `J`, the seeds, and a fingerprint of the catalysts C^(2)–C^(5) (columns listed in
-`fingerprint_columns`), which `paper20_check.py` checks against a rebuild. `paper_*_per_instance.csv` are the per-instance
-results published with the original submission.
+`fingerprint_columns`). `scripts/simulation/paper20_check.py` checks the fingerprint against a rebuild of the catalysts.
+`paper_*_per_instance.csv` are the per-instance results published with the original submission.
 
-The n = 1024 results in `results_manifold/` come from 100 3-regular instances and 50 each of 4- and 5-regular.
+The n = 1024 results in `data/results_n1024/` come from 100 3-regular instances and 50 each of 4- and 5-regular.
 The 1024-spin instances themselves (about 1 GB) are not included. They are available from the authors on request.
 
 ## Regenerating the data
@@ -74,35 +82,41 @@ Every simulation script is resumable: it writes one part file per instance and s
 command until it prints `DONE`. All use the exact state vector on the frozen instances; nothing is drawn from random seeds.
 
 ```bash
+S=scripts/simulation
+
 # Pulse of the paper, T = 2, 6, 10, all families and protocols (second-order splitting, dt = 0.1)
-python3 paper20_dyn.py --schemes s2_0.1 --arms all
-python3 paper20_dyn.py --schemes s2_0.1 --fams sk --arms upto4
-python3 paper20_dyn.py --schemes s2_0.1 --fams sk --arms m5
-python3 paper20_dyn_summary.py                  # results_paper20/paper20_runs.csv, reproduction and step-size checks
-python3 paper20_hist.py --fams k3               # fine histograms for Fig. 5
+python3 $S/paper20_dyn.py --schemes s2_0.1 --arms all
+python3 $S/paper20_dyn.py --schemes s2_0.1 --fams sk --arms upto4
+python3 $S/paper20_dyn.py --schemes s2_0.1 --fams sk --arms m5
+python3 $S/paper20_dyn_summary.py               # data/results_n20/paper20_runs.csv, reproduction and step-size checks
+python3 $S/paper20_hist.py --fams k3            # fine histograms for Fig. 5
 
 # Ramp to H_P + lambda C at fixed norm (Fig. 4) and its statics
-python3 paper20_lam.py
+python3 $S/paper20_lam.py
 
 # Fixed-strength ramps on the four families (Table 1)
-python3 paper20_ramp.py                         # strength 1, couplings as drawn, regular graphs
-python3 sk_test.py                              # the same on the complete graph, plus depth and frustration
-python3 norm_test.py                            # strength 0 and 1 at the norm of the driver
+python3 $S/paper20_ramp.py                      # strength 1, couplings as drawn, regular graphs
+python3 $S/sk_test.py                           # the same on the complete graph, plus depth and frustration
+python3 $S/norm_test.py                         # strength 0 and 1 at the norm of the driver
 
 # Statics at n = 20 (Fig. 3, top row)
-python3 paper20_statics_fig.py
+python3 $S/paper20_statics_fig.py
 ```
 
-The n = 1024 results (`results_manifold/`, `static_by_order*.csv`) need the 1024-spin instances. With them in place:
+The n = 1024 results (`data/results_n1024/`, `data/results_n20/static_by_order*.csv`) need the 1024-spin instances in
+`data/instances_n1024/`. With them in place:
 
 ```bash
-python3 manifold_refs.py && python3 manifold_relax.py      # reference states, displacement by local descent, shell profiles
-python3 static_by_order.py                                 # funnel gain per coupling weight by order and degree
+python3 $S/manifold_refs.py && python3 $S/manifold_relax.py   # reference states, displacement by local descent, shell profiles
+python3 $S/static_by_order.py                                 # funnel gain per coupling weight by order and degree
 ```
+
+`run.py` and `static_by_order.py` also need intermediate inputs that are not included: the `exact` module imported by
+`proc.py`, and `data/results_variants/`, written by `variants_static.py`.
 
 ## What the columns mean
 
-`results_paper20/paper20_runs.csv` has one row per instance, sweep time and protocol:
+`data/results_n20/paper20_runs.csv` has one row per instance, sweep time and protocol:
 
 - `fam`: `k3`, `k4`, `k5` (regular graphs) or `sk` (complete graph); `idx`: instance number, 0 to 199; `seed`: the paper's seed.
 - `arm`: `vanilla` (no catalyst), `m2` to `m5` (path order), `problem` (reinforced baseline C = H_P).
@@ -119,7 +133,7 @@ Hamiltonian H_P + λC instead of on H_P.
 - The original submission used 10,000 shots of a first-order circuit with dt = 0.1. Its exact state reproduces the published values within shot noise.
 - The revised figures use the exact state vector with a second-order scheme at dt = 0.1, which agrees with dt = 0.025 to within 0.7%.
 - Probabilities are sums of |ψ|² over the configurations that meet the stated condition. No sampling and no energy binning.
-- `results_paper20/paper20_tables.md` lists the exact values next to the published ones.
+- `data/results_n20/paper20_tables.md` lists the exact values next to the published ones.
 
 ## License
 

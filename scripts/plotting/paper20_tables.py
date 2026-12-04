@@ -4,11 +4,11 @@
 For every family, order and T: medians of P(rho >= 0.90, 0.95, 0.98) and of P(delta <= 2), the paired relative gain over
 the uncatalysed anneal and over C = H_P (median, quartiles), the median absolute gain and the share of instances improved.
 
-    python3 paper20_tables.py        # results_paper20/paper20_tables.csv, paper20_tables.md
+    python3 scripts/plotting/paper20_tables.py        # data/results_n20/paper20_tables.csv, paper20_tables.md
 """
 import os
 import numpy as np, pandas as pd
-DIR = "instances_paper20"; OUT = "results_paper20"; ORDER = {"k3": 4, "k4": 3, "k5": 2, "sk": 2}
+DIR = "data/instances_n20"; OUT = "data/results_n20"; ORDER = {"k3": 4, "k4": 3, "k5": 2, "sk": 2}
 LABEL = {"k3": "3-regular", "k4": "4-regular", "k5": "5-regular", "sk": "complete"}
 R = pd.read_csv(os.path.join(OUT, "paper20_runs.csv")); R = R[R.scheme == "s2_0.1"].copy(); R["d2"] = R.ham0 + R.ham1 + R.ham2
 rows = []

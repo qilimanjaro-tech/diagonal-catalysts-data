@@ -2,10 +2,10 @@
 
 Both operators are normalised to unit peak absolute coupling, and the norm is taken over the couplings,
 ||W||_F,edges = sqrt(sum_{i<j} W_ij^2) (the full symmetric-matrix norm is larger by sqrt(2) for both, so the ratios are unchanged).
-H_P is read from the frozen instances (instances_paper20/paper20_k*.npz, key J); the catalyst norms and edge counts from the
+H_P is read from the frozen instances (data/instances_n20/paper20_k*.npz, key J); the catalyst norms and edge counts from the
 catalyst fingerprints stored with them (columns mass_full, mass_new, mass_existing, edges_*), so no catalyst is rebuilt.
 
-    python3 plot_frobenius.py [results_dir] [figure.pdf]
+    python3 scripts/plotting/plot_frobenius.py [results_dir] [figure.pdf]
     # writes figure.pdf and results_dir/per_instance_unit_peak_frobenius.csv, summary_unit_peak_frobenius.{csv,md}
 """
 import os, sys
@@ -14,9 +14,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-RES = sys.argv[1] if len(sys.argv) > 1 else "results_paper20"
+RES = sys.argv[1] if len(sys.argv) > 1 else "data/results_n20"
 OUTF = sys.argv[2] if len(sys.argv) > 2 else os.path.join(RES, "fig_unit_peak_frobenius_ratio.pdf")
-DIR = "instances_paper20"; ORDERS = [2, 3, 4, 5]
+DIR = "data/instances_n20"; ORDERS = [2, 3, 4, 5]
 RUNS = {"k3": ("3-regular n=20", 4), "k4": ("4-regular n=20", 3), "k5": ("5-regular n=20", 2)}   # label, order used in the paper
 
 

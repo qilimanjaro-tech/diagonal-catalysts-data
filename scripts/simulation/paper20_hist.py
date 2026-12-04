@@ -2,7 +2,7 @@
 (scheme s2_0.1, all arms), storing per instance the probability in 500 bins of rho = E/E_0 of width 0.002 on [0, 1]
 (index 0 of the stored array holds rho < 0, indices 1..500 the bins) and in Hamming shells 0..10.
 
-    python3 paper20_hist.py --fams k3 --workers 4 --time-limit 150      # repeat until DONE; results_paper20/hist_parts
+    python3 scripts/simulation/paper20_hist.py --fams k3 --workers 4 --time-limit 150      # repeat until DONE; data/results_n20/hist_parts
 """
 import os, time, argparse
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMBA_NUM_THREADS"):

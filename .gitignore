@@ -2,8 +2,9 @@
 __pycache__/
 *.py[cod]
 
-# Outputs of make_figures.sh and part files of the resumable simulations
-figures/
-_fig3_inputs/
-results_paper20/*parts/
-results_manifold/parts/
+# Output of make_figures.sh
+output/
+
+# Part files of the resumable simulations
+data/results_n20/*parts/
+data/results_n1024/parts/
