@@ -14,11 +14,10 @@ python3 $P/paper20_fig_lam.py $R output/fig_lam_heatmap_3reg_n20.pdf
 python3 $P/paper20_lam_summary.py $R > output/fig4_summary.txt          # numbers quoted in the text for Fig. 4
 # Fig. 5: probability redistribution
 python3 $P/paper20_fig_results.py $R output/fig_results_3reg_combined_n20.pdf
-# Figs. S1-S8: per-instance scatter plots
-python3 $P/paper20_fig_scatter.py $R output
-# Fig. S9: catalyst-to-problem Frobenius-norm ratio
-python3 $P/plot_frobenius.py $R output/fig_unit_peak_frobenius_ratio.pdf
-# Tables S1, S2 and the pulse numbers quoted in the text
+# Figs. S1-S5 of the Supplemental Material (S4 reads the per-instance Frobenius ratios written by plot_frobenius.py)
+python3 $P/plot_frobenius.py $R
+python3 $P/paper20_fig_supp_compact.py $R output
+# Paired gains quoted in the main text and in the Supplemental Material, next to the published values
 python3 $P/paper20_tables.py > output/tables_summary.txt
 # Table 1: connectivity dependence
 python3 $P/conn_table.py > output/table1_connectivity.txt

@@ -1,4 +1,4 @@
-# Unit-peak Frobenius norm comparison (Fig. S9)
+# Unit-peak Frobenius norm comparison (Fig. S4)
 
 Norm convention: `sqrt(sum_{i<j} W_ij^2)` after normalising each operator to peak `max|W_ij| = 1`.
 Values below one mean the reinforced-problem control `C = H_P` has the larger ZZ-coupling norm.

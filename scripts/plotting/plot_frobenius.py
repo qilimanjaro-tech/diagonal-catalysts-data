@@ -1,4 +1,4 @@
-"""Fig. S9: unit-peak Frobenius norm of the catalyst C^(m) relative to H_P, per instance (unchanged from the original submission).
+"""Data of Fig. S4: unit-peak Frobenius norm of the catalyst C^(m) relative to H_P, per instance (unchanged from the original submission).
 
 Both operators are normalised to unit peak absolute coupling, and the norm is taken over the couplings,
 ||W||_F,edges = sqrt(sum_{i<j} W_ij^2) (the full symmetric-matrix norm is larger by sqrt(2) for both, so the ratios are unchanged).
@@ -6,7 +6,9 @@ H_P is read from the frozen instances (data/instances_n20/paper20_k*.npz, key J)
 catalyst fingerprints stored with them (columns mass_full, mass_new, mass_existing, edges_*), so no catalyst is rebuilt.
 
     python3 scripts/plotting/plot_frobenius.py [results_dir] [figure.pdf]
-    # writes figure.pdf and results_dir/per_instance_unit_peak_frobenius.csv, summary_unit_peak_frobenius.{csv,md}
+    # writes results_dir/per_instance_unit_peak_frobenius.csv, summary_unit_peak_frobenius.{csv,md}; figure.pdf only if given.
+    # Fig. S4 itself is drawn from the per-instance csv by paper20_fig_supp_compact.py; figure.pdf is the violin plot of the
+    # first revision (Fig. S9 there), kept as a quick check.
 """
 import os, sys
 import numpy as np, pandas as pd
@@ -15,7 +17,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 RES = sys.argv[1] if len(sys.argv) > 1 else "data/results_n20"
-OUTF = sys.argv[2] if len(sys.argv) > 2 else os.path.join(RES, "fig_unit_peak_frobenius_ratio.pdf")
+OUTF = sys.argv[2] if len(sys.argv) > 2 else None
 DIR = "data/instances_n20"; ORDERS = [2, 3, 4, 5]
 RUNS = {"k3": ("3-regular n=20", 4), "k4": ("4-regular n=20", 3), "k5": ("5-regular n=20", 2)}   # label, order used in the paper
 
@@ -58,7 +60,7 @@ def summarize(df):
 
 
 def write_md(S, path):
-    L = ["# Unit-peak Frobenius norm comparison (Fig. S9)", "",
+    L = ["# Unit-peak Frobenius norm comparison (Fig. S4)", "",
          "Norm convention: `sqrt(sum_{i<j} W_ij^2)` after normalising each operator to peak `max|W_ij| = 1`.",
          "Values below one mean the reinforced-problem control `C = H_P` has the larger ZZ-coupling norm.", "",
          "| graph | order | selected | median ||Hp|| | median ||C|| | median ||C_new|| | median ||C||/||Hp|| | IQR ratio | C below Hp | median ||C_new||/||Hp|| | C_new below Hp |",
@@ -94,5 +96,6 @@ if __name__ == "__main__":
     df.to_csv(os.path.join(RES, "per_instance_unit_peak_frobenius.csv"), index=False, lineterminator="\n")
     S.to_csv(os.path.join(RES, "summary_unit_peak_frobenius.csv"), index=False, lineterminator="\n")
     write_md(S, os.path.join(RES, "summary_unit_peak_frobenius.md"))
-    plot(df)
-    print(f"wrote {OUTF}")
+    print(f"wrote {RES}/per_instance_unit_peak_frobenius.csv, summary_unit_peak_frobenius.{{csv,md}}")
+    if OUTF:
+        plot(df); print(f"wrote {OUTF}")

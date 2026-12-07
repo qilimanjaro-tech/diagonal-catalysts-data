@@ -8,3 +8,6 @@ output/
 # Part files of the resumable simulations
 data/results_n20/*parts/
 data/results_n1024/parts/
+
+# Local working files (manuscript drafts, exported figures); never published
+Claude outputs/

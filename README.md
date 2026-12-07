@@ -4,7 +4,7 @@ Data, code and figures for *Reshaping quantum annealing landscapes with diagonal
 (A. N. Cáliz, C. Ramon-Escandell, F. Paolella, J. Bosch, J. Nogué, A. Riera and J. Riu, *Quantum Science and Technology*).
 
 The repository regenerates every quantitative figure and table of the paper from the data it contains: Figs. 3–5,
-Table 1, Figs. S1–S9 and Tables S1–S2. It also holds the code that produced that data.
+Table 1 and Figs. S1–S5 of the Supplemental Material. It also holds the code that produced that data.
 
 ## Quick start
 
@@ -51,11 +51,18 @@ All plotting scripts are in `scripts/plotting/` and all data files in `data/`.
 | Fig. 4: ramp to H_P + λC by strength and sweep time | `fig_lam_heatmap_3reg_n20.pdf` | `paper20_fig_lam.py` (figure); `paper20_lam_summary.py` (numbers quoted in the text) | `results_n20/paper20_lam_runs.csv`, `paper20_lam_statics.csv` | `paper20_lam.py` |
 | Fig. 5: probability redistribution | `fig_results_3reg_combined_n20.pdf` | `paper20_fig_results.py` | `results_n20/paper20_hist_k3.npz` | `paper20_hist.py` |
 | Table 1: connectivity dependence | `results_n20/conn_table.csv` | `conn_table.py` | `results_n20/`: `sk_test_statics.csv`, `paper20_runs.csv`, `paper20_lam_runs.csv`, `norm_test_runs.csv`, `paper20_ramp_runs.csv`, `sk_test_runs.csv`, `static_by_order.csv`; `results_n1024/manifold_relax.csv` | `sk_test.py`, `norm_test.py`, `paper20_ramp.py`, `paper20_lam.py`, `paper20_dyn.py`, `static_by_order.py`, `manifold_relax.py` |
-| Figs. S1–S8: per-instance scatter plots (regular graphs and SK) | `fig_fixed_order_scatter_*.pdf`, `fig_hamming_delta_le2_*.pdf`, `fig_sk_*.pdf` | `paper20_fig_scatter.py` | `results_n20/paper20_runs.csv` | `paper20_dyn.py` (scheme `s2_0.1`), collected by `paper20_dyn_summary.py` |
-| Fig. S9: catalyst-to-problem Frobenius-norm ratio | `fig_unit_peak_frobenius_ratio.pdf` | `plot_frobenius.py` | `instances_n20/paper20_k{3,4,5}.npz` (couplings and stored catalyst norms) | — |
-| Tables S1–S2 and the pulse numbers in the text | `results_n20/paper20_tables.{csv,md}` | `paper20_tables.py` | `results_n20/paper20_runs.csv`, published per-instance tables in `instances_n20/` | `paper20_dyn.py` |
+| Fig. S1: per-instance catalyzed vs uncatalyzed, P0.95 and P(δ ≤ 2), all sweep times overlaid | `fig_supp_paired_scatter.pdf` | `paper20_fig_supp_compact.py` | `results_n20/paper20_runs.csv` | `paper20_dyn.py` (scheme `s2_0.1`), collected by `paper20_dyn_summary.py` |
+| Fig. S2: distribution of the paired ratio P^cat/P^base, every threshold and both baselines | `fig_supp_gain_distributions.pdf` | `paper20_fig_supp_compact.py` | `results_n20/paper20_runs.csv` | as Fig. S1 |
+| Fig. S3: complete graph, path orders m = 2–5 | `fig_supp_sk_orders.pdf` | `paper20_fig_supp_compact.py` | `results_n20/paper20_runs.csv` | as Fig. S1 |
+| Fig. S4: catalyst-to-problem Frobenius-norm ratio | `fig_supp_frobenius.pdf` | `paper20_fig_supp_compact.py` (figure); `plot_frobenius.py` (per-instance ratios) | `results_n20/per_instance_unit_peak_frobenius.csv`, written by `plot_frobenius.py` from `instances_n20/paper20_k{3,4,5}.npz` (couplings and stored catalyst norms) | — |
+| Fig. S5: median paired gains and fraction improved, as tiles | `fig_supp_gain_tiles.pdf` | `paper20_fig_supp_compact.py` | `results_n20/paper20_runs.csv` | as Fig. S1 |
+| Paired gains quoted in the main text and the Supplemental Material | `results_n20/paper20_tables.{csv,md}` | `paper20_tables.py` | `results_n20/paper20_runs.csv`, published per-instance tables in `instances_n20/` | `paper20_dyn.py` |
 
 Figs. 1 and 2 are conceptual illustrations and are not generated from numerical data.
+
+`paper20_fig_supp_compact.py` also writes `table_supp_paired_gains.tex`, the medians of Figs. S2 and S5 as a LaTeX table
+(not in the manuscript). The manuscript versions of Figs. S1–S5 were drawn with matplotlib 3.11; other versions can shift
+the layout by a few pixels.
 
 ## Instances
 
