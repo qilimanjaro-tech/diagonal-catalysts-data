@@ -3,8 +3,9 @@
 Data, code and figures for *Reshaping quantum annealing landscapes with diagonal catalysts*
 (A. N. Cáliz, C. Ramon-Escandell, F. Paolella, J. Bosch, J. Nogué, A. Riera and J. Riu, *Quantum Science and Technology*).
 
-The repository regenerates every quantitative figure and table of the paper from the data it contains: Figs. 3–5,
-Table 1 and Figs. S1–S5 of the Supplemental Material. It also holds the code that produced that data.
+The repository regenerates every quantitative figure and table of the paper from the data it contains: Figs. 3–6,
+Table 1 and Figs. S1–S5 of the Supplemental Material. It also holds the code that produced that data, and the
+local-field simulations behind Section 4 of the paper (Fig. R1 of the response to the referees).
 
 ## Quick start
 
@@ -20,6 +21,7 @@ can compare them with the manuscript versions in `figures/`. The script calls `p
 with a `python3` on the `PATH`.
 
 The plots need only numpy, pandas and matplotlib. numba and scipy are needed only to rerun the simulations.
+The manuscript figures were drawn with matplotlib 3.11; other versions can shift the layout by a few pixels.
 
 ## Layout
 
@@ -31,6 +33,10 @@ data/
   instances_n20/             The 20-spin instances (200 per family) and the published per-instance results, with SHA256SUMS
   results_n20/               Exact state-vector results on the 20-spin instances, and the paper's tables
   results_n1024/             n = 1024 results: shell profiles, displacement by local descent, reference states
+  results_spectra20/         Instantaneous spectrum and populations along the ramp, 30 3-regular instances (Fig. 5)
+  instances_fields_n20/      20 3-regular and 20 complete instances with local-field draws, with SHA256SUMS
+  results_fields_dyn20/      Pulse with local fields, T = 6 and 14
+  results_fields_dyn20_T2/   Pulse with local fields, T = 2, and the tables joined over T (Fig. R1)
 scripts/
   plotting/                  One script per figure or table; reads data/, writes figures and tables
   simulation/                Scripts that produced data/; lib.py and gen_src/ hold the shared code
@@ -47,9 +53,10 @@ All plotting scripts are in `scripts/plotting/` and all data files in `data/`.
 
 | In the manuscript | Output | Plotting script | Data read | Produced by (`scripts/simulation/`) |
 |---|---|---|---|---|
-| Fig. 3: reshaped funnel and displaced ground state (n = 20 and n = 1024) | `fig_statics_n20_n1024.pdf` | `paper20_fig_statics.py` | `results_n20/paper20_statics_fig_k3.npz`, `results_n1024/ref_profile_k3.npz`, `results_n1024/manifold_relax.csv` | `paper20_statics_fig.py` (n = 20); `manifold_relax.py`, from the states of `run.py` and `manifold_refs.py` (n = 1024) |
-| Fig. 4: ramp to H_P + λC by strength and sweep time | `fig_lam_heatmap_3reg_n20.pdf` | `paper20_fig_lam.py` (figure); `paper20_lam_summary.py` (numbers quoted in the text) | `results_n20/paper20_lam_runs.csv`, `paper20_lam_statics.csv` | `paper20_lam.py` |
-| Fig. 5: probability redistribution | `fig_results_3reg_combined_n20.pdf` | `paper20_fig_results.py` | `results_n20/paper20_hist_k3.npz` | `paper20_hist.py` |
+| Fig. 3: reshaped funnel and displaced ground state (n = 20 and n = 1024); `fig_statics_n20_n1024_v2.pdf` in the manuscript sources | `fig_statics_n20_n1024.pdf` | `paper20_fig_statics.py` | `results_n20/paper20_statics_fig_k3.npz`, `results_n1024/ref_profile_k3.npz`, `results_n1024/manifold_relax.csv` | `paper20_statics_fig.py` (n = 20); `manifold_relax.py`, from the states of `run.py` and `manifold_refs.py` (n = 1024) |
+| Fig. 4: ramp to H_P + λC by strength and sweep time | `fig_lam_heatmap_3reg_n20.pdf` | `paper20_fig_lam.py` (figure); `paper20_lam_summary.py` (numbers quoted in the text, including the kept and displaced instances of Sections 3.2 and 3.3) | `results_n20/paper20_lam_runs.csv`, `paper20_lam_statics.csv`; `paper20_runs.csv` for the pulse | `paper20_lam.py` |
+| Fig. 5: instantaneous spectrum and ground-state population along the ramp | `fig_spectrum_ramp_3reg_n20.pdf` | `spectra20_fig_paper.py` (figure, T = 10); `scripts/simulation/spectra20_summary.py` (numbers quoted in the text) | `results_spectra20/spectra20_profiles.npz` | `spectra20.py`, collected by `spectra20_summary.py` |
+| Fig. 6: probability redistribution | `fig_results_3reg_combined_n20.pdf` | `paper20_fig_results.py` | `results_n20/paper20_hist_k3.npz` | `paper20_hist.py` |
 | Table 1: connectivity dependence | `results_n20/conn_table.csv` | `conn_table.py` | `results_n20/`: `sk_test_statics.csv`, `paper20_runs.csv`, `paper20_lam_runs.csv`, `norm_test_runs.csv`, `paper20_ramp_runs.csv`, `sk_test_runs.csv`, `static_by_order.csv`; `results_n1024/manifold_relax.csv` | `sk_test.py`, `norm_test.py`, `paper20_ramp.py`, `paper20_lam.py`, `paper20_dyn.py`, `static_by_order.py`, `manifold_relax.py` |
 | Fig. S1: per-instance catalyzed vs uncatalyzed, P0.95 and P(δ ≤ 2), all sweep times overlaid | `fig_supp_paired_scatter.pdf` | `paper20_fig_supp_compact.py` | `results_n20/paper20_runs.csv` | `paper20_dyn.py` (scheme `s2_0.1`), collected by `paper20_dyn_summary.py` |
 | Fig. S2: distribution of the paired ratio P^cat/P^base, every threshold and both baselines | `fig_supp_gain_distributions.pdf` | `paper20_fig_supp_compact.py` | `results_n20/paper20_runs.csv` | as Fig. S1 |
@@ -58,11 +65,12 @@ All plotting scripts are in `scripts/plotting/` and all data files in `data/`.
 | Fig. S5: median paired gains and fraction improved, as tiles | `fig_supp_gain_tiles.pdf` | `paper20_fig_supp_compact.py` | `results_n20/paper20_runs.csv` | as Fig. S1 |
 | Paired gains quoted in the main text and the Supplemental Material | `results_n20/paper20_tables.{csv,md}` | `paper20_tables.py` | `results_n20/paper20_runs.csv`, published per-instance tables in `instances_n20/` | `paper20_dyn.py` |
 
+| Fig. R1 of the response to the referees: pulse with local fields (Section 4 of the manuscript) | `response_fig_local_fields.pdf` | `fields_fig_response.py` | `results_fields_dyn20_T2/k3_all_arms_all_T.csv`, `sk_all_arms_all_T.csv` | `fields_dyn20.py`, `fields_dyn20_m2.py`, `fields_dyn20_T2.py`, joined by `fields_join_all_T.py` |
+
 Figs. 1 and 2 are conceptual illustrations and are not generated from numerical data.
 
 `paper20_fig_supp_compact.py` also writes `table_supp_paired_gains.tex`, the medians of Figs. S2 and S5 as a LaTeX table
-(not in the manuscript). The manuscript versions of Figs. S1–S5 were drawn with matplotlib 3.11; other versions can shift
-the layout by a few pixels.
+(not in the manuscript).
 
 ## Instances
 
@@ -80,6 +88,12 @@ Each file holds the couplings `J`, the seeds, and a fingerprint of the catalysts
 `fingerprint_columns`). `scripts/simulation/paper20_check.py` checks the fingerprint against a rebuild of the catalysts.
 `paper_*_per_instance.csv` are the per-instance results published with the original submission.
 
+The spectra of Fig. 5 use the first 30 instances of `paper20_k3.npz`.
+
+The local-field runs use their own instances, in `data/instances_fields_n20/` (checksums in `SHA256SUMS`): 20 3-regular
+(`k3_*.npz`) and 20 complete (`sk_*.npz`) graphs with n = 20, max|J| = 1, and fields h_i = A u_i with u_i uniform in [−1, 1]
+and A = 0, 0.1, 1, 10. They were frozen once by `fields_dyn20.py freeze` and must not be regenerated.
+
 The n = 1024 results in `data/results_n1024/` come from 100 3-regular instances and 50 each of 4- and 5-regular.
 The 1024-spin instances themselves (about 1 GB) are not included. They are available from the authors on request.
 
@@ -96,7 +110,7 @@ python3 $S/paper20_dyn.py --schemes s2_0.1 --arms all
 python3 $S/paper20_dyn.py --schemes s2_0.1 --fams sk --arms upto4
 python3 $S/paper20_dyn.py --schemes s2_0.1 --fams sk --arms m5
 python3 $S/paper20_dyn_summary.py               # data/results_n20/paper20_runs.csv, reproduction and step-size checks
-python3 $S/paper20_hist.py --fams k3            # fine histograms for Fig. 5
+python3 $S/paper20_hist.py --fams k3            # fine histograms for Fig. 6
 
 # Ramp to H_P + lambda C at fixed norm (Fig. 4) and its statics
 python3 $S/paper20_lam.py
@@ -108,6 +122,17 @@ python3 $S/norm_test.py                         # strength 0 and 1 at the norm o
 
 # Statics at n = 20 (Fig. 3, top row)
 python3 $S/paper20_statics_fig.py
+
+# Spectrum along the ramp (Fig. 5): Lanczos in the spin-flip-symmetric sector, about 80 s per part, 1.8 CPU hours in total.
+# Checkpoints go to ~/spectra20_ckpt and are removed when a part is complete.
+python3 $S/spectra20.py --workers 4 --time-limit 100000
+python3 $S/spectra20_summary.py                 # data/results_spectra20/spectra20_instances.csv, spectra20_profiles.npz
+
+# Pulse with local fields (Fig. R1), dt = 0.05
+python3 $S/fields_dyn20.py run && python3 $S/fields_dyn20.py summary         # T = 6, 14; order 4 (k3), order 2 (sk)
+python3 $S/fields_dyn20_m2.py run && python3 $S/fields_dyn20_m2.py summary   # T = 6, 14; order 2 on k3
+python3 $S/fields_dyn20_T2.py                                                # T = 2, every arm
+python3 $S/fields_join_all_T.py                 # data/results_fields_dyn20_T2/{k3,sk}_all_arms_all_T.csv
 ```
 
 The n = 1024 results (`data/results_n1024/`, `data/results_n20/static_by_order*.csv`) need the 1024-spin instances in
@@ -134,6 +159,18 @@ python3 $S/static_by_order.py                                 # funnel gain per 
 The ramp tables (`paper20_lam_runs.csv`, `norm_test_runs.csv`, `paper20_ramp_runs.csv`, `sk_test_runs.csv`) use `m` for the
 order (0 is the ramp to H_P), `lam` for the strength, and the suffix `_end` for scores taken on the optimum of the final
 Hamiltonian H_P + λC instead of on H_P.
+
+`data/results_spectra20/spectra20_instances.csv` has one row per instance and arm (`HP`: ramp to H_P; `m2`, `m4`: ramp to
+H_P + C^(m) at λ = 1, all at equal norm): minimum gap `gap_min` and its position `s_min`, adiabatic sensitivity
+|⟨1|∂_sH|0⟩|/Δ² at the minimum gap (`sens_at_min`) and its maximum along the ramp (`sens_max`), ground-state population at
+s = 0.5 and at the end of the grid (`pop0_half_T*`, `pop0_end_T*`), and final probability of the optimum (`pown_T*`).
+`spectra20_profiles.npz` holds the same quantities along the grid of s, as arrays [arm, instance, grid point].
+
+In the local-field tables (`fields_dyn20_*.csv`, `*_all_arms_all_T.csv`), `arm` is `vanilla` (no catalyst), `reinforced`
+(C = H_P), `paper` (catalyst built from J alone) or `sparse` (catalyst with the local-field terms and without the couplers
+proportional to −h_i h_j); on `k3` the suffix gives the order (`paper2`, `paper4`, `sparse2`, `sparse4`). `structured` and
+`shuffled` are ramps to H_P + C and to a control with shuffled signs, not used in the figure. `P095` is the probability of
+ending within 5% of the optimum energy of H_P, and `PGS` the probability of the optimum.
 
 ## Numerics
 

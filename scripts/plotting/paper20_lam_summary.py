@@ -34,3 +34,15 @@ for q, name in (("pgs_end", "P(own optimum)"), ("pgs", "P(optimum of H_P)"), ("p
     print(f"\n{name}: mean  [share of instances above the bare ramp]")
     t = M.pivot_table(index=["m", "T"], columns="lam", values=q); t.insert(0, 0.0, [float(bare[bare["T"] == T][q].mean()) for _, T in t.index]); print(t.round(3).to_string())
     print(M.pivot_table(index=["m", "T"], columns="lam", values=q + "_share").round(2).to_string())
+
+# Section 3.2 (displacement) and 3.3 (transient catalyst): instances whose optimum of H_P + C^(m) (lam = 1) is the ground state of H_P
+# ("kept") or not ("displaced"); ramp to H_P + C^(m) and ramp to H_P from this file, pulse and baselines from paper20_runs.csv (s2_0.1).
+P = pd.read_csv(os.path.join(RES, "paper20_runs.csv")); P = P[(P.scheme == "s2_0.1") & (P.fam == FAM)]
+print("\nkept vs displaced ground state, T = 10: mean probability of the ground state of H_P (p95: of E_P/E_0 >= 0.95)")
+for m in (4, 3, 2):
+    disp = S[(S.m == m) & (S.lam == 1.0) & (S.ref == "end")].set_index("idx").displaced.astype(bool)
+    ramp = D[(D.m == m) & (D.lam == 1.0) & (D["T"] == 10)].set_index("idx"); b = bare[bare["T"] == 10].set_index("idx")
+    p = P[P["T"] == 10].pivot(index="idx", columns="arm", values="pgs")
+    for name, i in (("kept", disp.index[~disp]), ("displaced", disp.index[disp])):
+        print(f"  m={m} {name:9s} n={len(i):3d} | ramp to H_P+C {ramp.pgs[i].mean():.3f}, ramp to H_P {b.pgs[i].mean():.3f}, p95 {ramp.p95[i].mean():.3f} vs {b.p95[i].mean():.3f}"
+              f" | pulse {p[f'm{m}'][i].mean():.3f} (above the ramp to H_P+C in {100 * np.mean(p[f'm{m}'][i] > ramp.pgs[i]):.0f}%), uncatalyzed {p.vanilla[i].mean():.3f}, C=H_P {p.problem[i].mean():.3f}")
