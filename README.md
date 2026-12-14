@@ -53,7 +53,7 @@ All plotting scripts are in `scripts/plotting/` and all data files in `data/`.
 
 | In the manuscript | Output | Plotting script | Data read | Produced by (`scripts/simulation/`) |
 |---|---|---|---|---|
-| Fig. 3: reshaped funnel and displaced ground state (n = 20 and n = 1024); `fig_statics_n20_n1024_v2.pdf` in the manuscript sources | `fig_statics_n20_n1024.pdf` | `paper20_fig_statics.py` | `results_n20/paper20_statics_fig_k3.npz`, `results_n1024/ref_profile_k3.npz`, `results_n1024/manifold_relax.csv` | `paper20_statics_fig.py` (n = 20); `manifold_relax.py`, from the states of `run.py` and `manifold_refs.py` (n = 1024) |
+| Fig. 3: reshaped funnel and displaced ground state (n = 20 and n = 1024) | `fig_statics_n20_n1024.pdf` | `paper20_fig_statics.py` | `results_n20/paper20_statics_fig_k3.npz`, `results_n1024/ref_profile_k3.npz`, `results_n1024/manifold_relax.csv` | `paper20_statics_fig.py` (n = 20); `manifold_relax.py`, from the states of `run.py` and `manifold_refs.py` (n = 1024) |
 | Fig. 4: ramp to H_P + λC by strength and sweep time | `fig_lam_heatmap_3reg_n20.pdf` | `paper20_fig_lam.py` (figure); `paper20_lam_summary.py` (numbers quoted in the text, including the kept and displaced instances of Sections 3.2 and 3.3) | `results_n20/paper20_lam_runs.csv`, `paper20_lam_statics.csv`; `paper20_runs.csv` for the pulse | `paper20_lam.py` |
 | Fig. 5: instantaneous spectrum and ground-state population along the ramp | `fig_spectrum_ramp_3reg_n20.pdf` | `spectra20_fig_paper.py` (figure, T = 10); `scripts/simulation/spectra20_summary.py` (numbers quoted in the text) | `results_spectra20/spectra20_profiles.npz` | `spectra20.py`, collected by `spectra20_summary.py` |
 | Fig. 6: probability redistribution | `fig_results_3reg_combined_n20.pdf` | `paper20_fig_results.py` | `results_n20/paper20_hist_k3.npz` | `paper20_hist.py` |
@@ -68,6 +68,11 @@ All plotting scripts are in `scripts/plotting/` and all data files in `data/`.
 | Fig. R1 of the response to the referees: pulse with local fields (Section 4 of the manuscript) | `response_fig_local_fields.pdf` | `fields_fig_response.py` | `results_fields_dyn20_T2/k3_all_arms_all_T.csv`, `sk_all_arms_all_T.csv` | `fields_dyn20.py`, `fields_dyn20_m2.py`, `fields_dyn20_T2.py`, joined by `fields_join_all_T.py` |
 
 Figs. 1 and 2 are conceptual illustrations and are not generated from numerical data.
+
+In Fig. 3(a,c), ξ_d is the separation between the shells at Hamming distance d and d + 1. Panel (a), n = 20, shows
+d = 0, …, n/2 (d/n = 0 to 0.5). Shell n/2 + 1 has the same statistics as shell n/2 − 1 (global spin flip), so
+ξ_{n/2} = −ξ_{n/2−1} and the ratio at d/n = 0.5 equals the one at 0.45. The closed form used for ξ_d agrees with full
+enumeration of the 2^20 configurations to 1e-14. Panel (c), n = 1024, shows d = 1, …, n/2 − 1.
 
 `paper20_fig_supp_compact.py` also writes `table_supp_paired_gains.tex`, the medians of Figs. S2 and S5 as a LaTeX table
 (not in the manuscript).
@@ -120,7 +125,7 @@ python3 $S/paper20_ramp.py                      # strength 1, couplings as drawn
 python3 $S/sk_test.py                           # the same on the complete graph, plus depth and frustration
 python3 $S/norm_test.py                         # strength 0 and 1 at the norm of the driver
 
-# Statics at n = 20 (Fig. 3, top row)
+# Statics at n = 20 (Fig. 3, top row): xi_d for d = 0..n/2, ground-state and descent distances; about two minutes
 python3 $S/paper20_statics_fig.py
 
 # Spectrum along the ramp (Fig. 5): Lanczos in the spin-flip-symmetric sector, about 80 s per part, 1.8 CPU hours in total.
