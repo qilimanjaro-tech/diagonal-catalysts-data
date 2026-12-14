@@ -1,7 +1,9 @@
 """Figure 3: statics of H_P + C^(m) on 3-regular graphs, top row n = 20, bottom row n = 1024 (labels and style as in Fig. 5).
 
 Left column: shell separation xi_d of H_P + C^(m) relative to that of H_P, about the ground state (n = 20) or the best state found
-(n = 1024); line = mean over instances, band = 10th-90th percentile of the instances. The hatched zone marks a ratio below one,
+(n = 1024); line = mean over instances, band = 10th-90th percentile of the instances. xi_d separates shells d and d + 1; at n = 20 it
+is plotted for d = 0 .. n/2 (at d = n/2 the ratio equals that at n/2 - 1, since shell n/2 + 1 has the statistics of shell n/2 - 1),
+at n = 1024 for d = 1 .. n/2 - 1. The hatched zone marks a ratio below one,
 where the catalysed landscape separates the shells worse than H_P.
 Right column: displacement per spin against lam. Solid: Hamming distance to the ground state of H_P + lam C^(m) (n = 20 only).
 Dashed: distance to the local minimum reached by single-spin descent. Line = mean, band = 95% bootstrap interval of the mean.
@@ -71,7 +73,7 @@ lam20 = S["lams"]
 lamL = np.array(sorted(R.lam.unique()))
 nL = 2 * (len(P["d"]) + 1)
 ME = slice(1, None, 2)                                                 # markers at lam = 0.1, 0.2, ..., 1
-x20 = np.arange(1, 10) / 20
+x20 = np.arange(0, 11) / 20                                            # d = 0 .. n/2
 xL = P["d"] / nL
 MEL = [int(np.argmin(np.abs(xL - v))) for v in x20]                    # markers at the same d/n as the n = 20 points
 
@@ -79,7 +81,7 @@ MEL = [int(np.argmin(np.abs(xL - v))) for v in x20]                    # markers
 fig, ax = plt.subplots(2, 2, figsize=(6.6, 4.9))
 for mi, m in enumerate(orders):
     z = 3 + mi
-    band(ax[0, 0], x20, S["xi"][:, mi + 1, 1:] / S["xi"][:, 0, 1:], OC[m], spread=True, z=z)
+    band(ax[0, 0], x20, S["xi"][:, mi + 1] / S["xi"][:, 0], OC[m], spread=True, z=z)
     band(ax[1, 0], xL, P["G"][:, mi].astype(float), OC[m], markevery=MEL, spread=True, z=z)
     band(ax[0, 1], lam20, S["dist"][:, mi] / 20, OC[m], markevery=ME, z=z)
     band(ax[0, 1], lam20, S["relax"][:, mi] / 20, OC[m], ls="--", filled=False, markevery=ME, z=z)
@@ -87,7 +89,7 @@ for mi, m in enumerate(orders):
          ls="--", filled=False, markevery=ME, z=z)
 
 # left column: shell separation ratio
-ax[0, 0].set_ylim(0.7, 2.85)                                           # full 10th-90th band (the n = 20 spread reaches 2.77)
+ax[0, 0].set_ylim(0.6, 2.85)                                           # full 10th-90th band (the n = 20 spread spans 0.68-2.77)
 ax[0, 0].set_yticks([0.8, 1.2, 1.6, 2.0, 2.4, 2.8])
 ax[1, 0].set_ylim(0.7, 2.15)
 ax[1, 0].set_yticks([0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0])
